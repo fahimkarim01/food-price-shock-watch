@@ -1,0 +1,6 @@
+{
+ "spike_obs_in_waves_ge50": 0.753,
+ "spike_obs_in_waves_ge80": 0.552,
+ "variance_explained_by_commodity_month": 0.655,
+ "commodity_months": 596
+}

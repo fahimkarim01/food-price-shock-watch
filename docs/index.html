@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Price Shock Watch · Bangladesh</title>
+<meta name="description" content="Back-tested early warning for staple food price spikes in Bangladesh: when national shocks hit, and which markets move first.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Open data · rolling-origin backtest</p>
+    <h1>Food Price Shock Watch <span class="muted">Bangladesh</span></h1>
+    <p class="lede">Rice, flour, lentils and palm oil can jump 10% in three months, and poor households feel it first.
+      This tool asks two separate questions: <strong>when</strong> will a national price wave hit, and <strong>which markets</strong> will move faster or slower than the rest?</p>
+    <p class="badge" id="asof"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="now">
+    <h2>Where things stand</h2>
+    <p class="sub">Chance that the national price rises by 10% or more over the next three months. The long-run average is about 1 in 10.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="map-section">
+    <h2>Which markets will move first?</h2>
+    <p class="sub">Each dot is a market. Orange = expected to rise <em>faster</em> than the national average over the next three months (catching up); blue = <em>slower</em>. This is a relative ranking, not a price forecast.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="mapgrid">
+      <div class="mapbox"><svg id="map" viewBox="0 0 400 520" role="img" aria-label="Map of Bangladesh markets colored by expected relative price change"></svg>
+        <div class="legend"><span>slower</span><i class="ramp"></i><span>faster</span></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="lists">
+        <h3>Likely to catch up</h3><ol id="top"></ol>
+        <h3>Likely to lag</h3><ol id="bottom"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2>National price and the risk signal</h2>
+    <p class="sub">Top: national price (geometric mean across markets). Bottom: the model's risk estimate made at the time (out-of-sample), with the months that really were followed by a 10% rise shaded.</p>
+    <svg id="hist" viewBox="0 0 900 360" role="img" aria-label="National price history and out-of-sample risk"></svg>
+  </section>
+
+  <section id="findings">
+    <h2>What the back-test found</h2>
+    <p class="sub">Rolling-origin tests, 2014–2026. Every model is trained only on data that was already known at the start of each test year.</p>
+    <div class="findings" id="find-list"></div>
+    <div class="twocol">
+      <div><h3>When: national spike, average precision</h3><svg id="bar-when" viewBox="0 0 440 250"></svg><p class="note" id="note-when"></p></div>
+      <div><h3>Where: ranking markets, mean rank correlation</h3><svg id="bar-where" viewBox="0 0 440 250"></svg><p class="note" id="note-where"></p></div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>Limitations</h2>
+    <ul class="limits" id="limits-list"></ul>
+  </section>
+
+  <section id="how">
+    <h2>How it is built</h2>
+    <p>Everything on this page is pre-computed and static, so it works with no server and no API. The pipeline is plain Python (pandas, scikit-learn, LightGBM) and re-runs from the raw files in one command.</p>
+    <ul class="sources">
+      <li><strong>Prices:</strong> World Bank <em>Real Time Food Prices</em> (CC BY): WFP/FAO observations plus machine-learning estimates for unsurveyed market-months.</li>
+      <li><strong>Raw check:</strong> WFP Bangladesh food prices, via HDX (CC BY-IGO).</li>
+      <li><strong>Global drivers:</strong> IMF primary commodity prices (via FRED) and the BDT/USD rate from the World Bank series.</li>
+      <li><strong>Boundaries:</strong> geoBoundaries (CC0).</li>
+    </ul>
+    <p class="fine">Research prototype. Not financial or humanitarian advice.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Md. Fahim Karim · <a href="https://github.com/fahimkarim01/food-price-shock-watch">Source on GitHub</a> · MIT License</p></div></footer>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

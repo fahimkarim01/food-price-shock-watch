@@ -1,0 +1,95 @@
+{
+ "consistency": [
+  {
+   "commodity": "lentils",
+   "n": 1963,
+   "median_abs_pct_diff": 0.0,
+   "p90_abs_pct_diff": 0.002021731198054021,
+   "median_log_ratio": 0.0
+  },
+  {
+   "commodity": "oil",
+   "n": 1973,
+   "median_abs_pct_diff": 0.0,
+   "p90_abs_pct_diff": 0.0,
+   "median_log_ratio": 0.0
+  },
+  {
+   "commodity": "rice",
+   "n": 1684,
+   "median_abs_pct_diff": 0.0,
+   "p90_abs_pct_diff": 0.0,
+   "median_log_ratio": 0.0
+  },
+  {
+   "commodity": "wheat_flour",
+   "n": 2218,
+   "median_abs_pct_diff": 0.0,
+   "p90_abs_pct_diff": 0.0016276372707729966,
+   "median_log_ratio": 0.0
+  }
+ ],
+ "n_rows": 2522,
+ "months": 19,
+ "table": [
+  {
+   "model": "momentum",
+   "mean": -0.2357755775389443,
+   "std": 0.18317706328845568,
+   "count": 19.0
+  },
+  {
+   "model": "mean_reversion",
+   "mean": 0.2357755775389443,
+   "std": 0.18317706328845568,
+   "count": 19.0
+  },
+  {
+   "model": "neighbours",
+   "mean": -0.012249966509417023,
+   "std": 0.10820249071440598,
+   "count": 19.0
+  },
+  {
+   "model": "lgbm_own",
+   "mean": 0.28658701830785477,
+   "std": 0.14097185496477194,
+   "count": 19.0
+  },
+  {
+   "model": "lgbm_own+neighbours",
+   "mean": 0.2976101374328338,
+   "std": 0.1438958624554065,
+   "count": 19.0
+  },
+  {
+   "model": "lgbm_geo",
+   "mean": 0.29175756834206135,
+   "std": 0.1454832373282048,
+   "count": 19.0
+  }
+ ],
+ "compare": [
+  {
+   "a": "lgbm_own",
+   "b": "mean_reversion",
+   "diff": 0.05081144076891044,
+   "lo": 0.0003687072568617192,
+   "hi": 0.09041493081556573
+  },
+  {
+   "a": "lgbm_own+neighbours",
+   "b": "lgbm_own",
+   "diff": 0.011023119124979027,
+   "lo": 0.002188297689414165,
+   "hi": 0.02175445155981193
+  },
+  {
+   "a": "mean_reversion",
+   "b": "neighbours",
+   "diff": 0.24802554404836127,
+   "lo": 0.11357574638562931,
+   "hi": 0.3605605499341557
+  }
+ ]
+}
